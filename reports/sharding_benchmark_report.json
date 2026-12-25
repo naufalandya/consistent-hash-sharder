@@ -1,0 +1,119 @@
+{
+  "config": {
+    "num_keys": 500000,
+    "num_nodes": 16,
+    "vnodes": 150,
+    "load_factor": 1.2500,
+    "zipf_exponent": 1.1000,
+    "zipf_universe": 10000,
+    "rebalance_keys": 25000
+  },
+  "routers": [
+    {
+      "algorithm": "Modulo (hash % N)",
+      "fail_move_pct": 93.7908,
+      "fail_moved_keys": 468954,
+      "add_move_pct": 94.0528,
+      "add_moved_keys": 470264,
+      "uniform_max_to_mean": 1.0061,
+      "uniform_cv": 0.004046,
+      "zipf_max_to_mean": 4.3439,
+      "zipf_max_load": 135747,
+      "spike_max_to_mean": 5.4946,
+      "spike_max_load": 171707,
+      "throughput_m_ops": 92.4847
+    },
+    {
+      "algorithm": "Consistent Hash Ring (v=150)",
+      "fail_move_pct": 6.3720,
+      "fail_moved_keys": 31860,
+      "add_move_pct": 6.3268,
+      "add_moved_keys": 31634,
+      "uniform_max_to_mean": 1.2459,
+      "uniform_cv": 0.100396,
+      "zipf_max_to_mean": 2.9935,
+      "zipf_max_load": 93548,
+      "spike_max_to_mean": 5.5664,
+      "spike_max_load": 173949,
+      "throughput_m_ops": 46.0736
+    },
+    {
+      "algorithm": "Bounded-Load Ring (c=1.25)",
+      "fail_move_pct": 6.3720,
+      "fail_moved_keys": 31860,
+      "add_move_pct": 6.3268,
+      "add_moved_keys": 31634,
+      "uniform_max_to_mean": 1.2452,
+      "uniform_cv": 0.100224,
+      "zipf_max_to_mean": 1.2500,
+      "zipf_max_load": 39063,
+      "spike_max_to_mean": 1.2500,
+      "spike_max_load": 39063,
+      "throughput_m_ops": 32.7946
+    },
+    {
+      "algorithm": "Rendezvous (HRW)",
+      "fail_move_pct": 6.1942,
+      "fail_moved_keys": 30971,
+      "add_move_pct": 5.8560,
+      "add_moved_keys": 29280,
+      "uniform_max_to_mean": 1.0167,
+      "uniform_cv": 0.007375,
+      "zipf_max_to_mean": 3.5540,
+      "zipf_max_load": 111063,
+      "spike_max_to_mean": 5.5125,
+      "spike_max_load": 172267,
+      "throughput_m_ops": 18.1322
+    }
+  ],
+  "weighted_heterogeneity": [
+    {
+      "algorithm": "Modulo (hash % N)",
+      "avg_1x_share_pct": 5.0000,
+      "avg_2x_share_pct": 9.9999,
+      "observed_2x_to_1x_ratio": 2.0000
+    },
+    {
+      "algorithm": "Consistent Hash Ring (v=150)",
+      "avg_1x_share_pct": 4.9205,
+      "avg_2x_share_pct": 10.2385,
+      "observed_2x_to_1x_ratio": 2.0808
+    },
+    {
+      "algorithm": "Rendezvous (HRW)",
+      "avg_1x_share_pct": 4.9878,
+      "avg_2x_share_pct": 10.0367,
+      "observed_2x_to_1x_ratio": 2.0123
+    },
+    {
+      "algorithm": "Bounded-Load Ring (c=1.25)",
+      "avg_1x_share_pct": 4.9206,
+      "avg_2x_share_pct": 10.2383,
+      "observed_2x_to_1x_ratio": 2.0807
+    }
+  ],
+  "live_rebalance_verification": [
+    {
+      "scenario": "Scale-Out (16 -> 17)",
+      "initial_keys": 25000,
+      "keys_moved": 1547,
+      "movement_pct": 6.1880,
+      "live_writes_during_migration": 1725,
+      "live_reads_verified": 26850,
+      "dropped_writes": 0,
+      "stale_reads": 0,
+      "version_guard_saves": 311
+    },
+    {
+      "scenario": "Graceful Drain (17 -> 16)",
+      "initial_keys": 25125,
+      "keys_moved": 1749,
+      "movement_pct": 6.9612,
+      "live_writes_during_migration": 1725,
+      "live_reads_verified": 26975,
+      "dropped_writes": 0,
+      "stale_reads": 0,
+      "version_guard_saves": 353
+    }
+  ]
+}
